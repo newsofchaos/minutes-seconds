@@ -5,8 +5,7 @@ const ctx = canvas.getContext('2d');
 const columns = 15;
 const rows = 12;
 const gap = 1.4;
-const separation = 4;
-const width = 2 * columns + separation;
+const width = 2 * columns;
 const stride = Math.ceil(columns * rows / 8);
 const frameCount = window.clockFrames.length / stride;
 const epoch = Date.UTC(2026, 11, 29);
@@ -34,7 +33,7 @@ function paint(ms) {
   ctx.beginPath();
   drawFrame(Math.floor(elapsed / 60000), 0, step);
   // SECONDS starts halfway through the sequence, as in the original edition.
-  drawFrame(Math.floor(elapsed / 1000) + frameCount / 2, columns + separation, step);
+  drawFrame(Math.floor(elapsed / 1000) + frameCount / 2, columns, step);
   ctx.fill();
   const time = new Date(ms).toISOString().slice(11, 19);
   canvas.setAttribute('aria-label', 'MINUTES SECONDS ' + time + ' UTC');
